@@ -37,22 +37,3 @@ jobs:
           name: jarvis-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-
-      - name: Build Signed Release APK (when keystore secrets are configured)
-        if: ${{ secrets.JARVIS_RELEASE_KEYSTORE_BASE64 != '' }}
-        env:
-          JARVIS_RELEASE_STORE_FILE: ${{ runner.temp }}/jarvis-release.jks
-          JARVIS_RELEASE_STORE_PASSWORD: ${{ secrets.JARVIS_RELEASE_STORE_PASSWORD }}
-          JARVIS_RELEASE_KEY_ALIAS: ${{ secrets.JARVIS_RELEASE_KEY_ALIAS }}
-          JARVIS_RELEASE_KEY_PASSWORD: ${{ secrets.JARVIS_RELEASE_KEY_PASSWORD }}
-          JARVIS_RELEASE_CERT_SHA256: ${{ secrets.JARVIS_RELEASE_CERT_SHA256 }}
-        run: |
-          echo "${{ secrets.JARVIS_RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > "$JARVIS_RELEASE_STORE_FILE"
-          ./gradlew assembleRelease --stacktrace
-
-      - name: Upload Release APK
-        if: ${{ secrets.JARVIS_RELEASE_KEYSTORE_BASE64 != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: jarvis-release-apk
-          path: app/build/outputs/apk/release/*.apk

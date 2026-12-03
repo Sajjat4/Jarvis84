@@ -8,8 +8,8 @@
 ## 1. Provenance & Integrity Guarantee
 - **Target Repository:** `Sajjat4/Jarvis84`
 - **Target Branch:** `main`
-- **Source Archive:** `jarvis-84-final-improved.zip`
-- **Verified Files Count:** `702` files
+- **Source Archive:** `jarvis-84-text-only.zip`
+- **Verified Files Count:** `676` files
 - **Integrity Protocol:** Git Data Tree API with Parallel Differential Check
 - **Manifest Reference:** See `BUILD_MANIFEST.json` for the full index of all verified files and checksum integrity.
 
@@ -28,4 +28,4 @@
    - Preserve Git Data Tree API differential synchronization workflows for subsequent deployments.
 
 ---
-*Generated automatically by ZipToGit System Spec & Integrity Generator at 2026-12-03T18:30:46.930Z.*
+*Generated automatically by ZipToGit System Spec & Integrity Generator at 2026-12-03T18:39:09.283Z.*
