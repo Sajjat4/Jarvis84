@@ -1,0 +1,47 @@
+{
+  "manifestVersion": "1.0.0",
+  "system": "ZipToGit System Integrity Engine",
+  "archiveName": "jarvis-84-binary-only.zip",
+  "archiveSizeBytes": 8714319,
+  "targetRepository": "Sajjat4/Jarvis84",
+  "targetBranch": "main",
+  "totalFilesCount": 26,
+  "generatedAt": "2026-12-03T18:16:06.194Z",
+  "integrityGuarantee": {
+    "zeroFileLoss": true,
+    "treeApiMode": "Git Data Tree API (Parallel Concurrency)",
+    "differentialUpload": true,
+    "injectedIntegrityFiles": [
+      "BUILD_MANIFEST.json",
+      "SYSTEM_INSTRUCTIONS.md"
+    ]
+  },
+  "files": [
+    "app/src/main/assets/model-en-us/ivector/final.dubm",
+    "app/src/main/assets/model-en-us/ivector/final.ie",
+    "app/src/main/assets/model-en-us/ivector/final.mat",
+    "app/src/main/assets/model-spk/transform.mat",
+    "app/src/main/res/drawable/ic_jarvis_logo.png",
+    "app/src/main/res/drawable/jarvis_app_icon.png",
+    "app/src/main/res/font/noto_sans_bengali.ttf",
+    "app/src/main/res/font/plus_jakarta_sans.ttf",
+    "app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+    "app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+    "app/src/main/res/raw/sound_error.mp3",
+    "app/src/main/res/raw/sound_idle.mp3",
+    "app/src/main/res/raw/sound_paused.mp3",
+    "app/src/main/res/raw/sound_reconnecting.mp3",
+    "app/src/main/res/raw/sound_speaking.mp3",
+    "app/src/main/res/raw/sound_success.mp3",
+    "app/src/main/res/raw/sound_working.mp3",
+    "gradle/wrapper/gradle-wrapper.jar"
+  ]
+}
