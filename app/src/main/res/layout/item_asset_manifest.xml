@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="?attr/themeCardBg"
+    app:cardCornerRadius="16dp"
+    app:strokeColor="?attr/themeCardBorder"
+    app:strokeWidth="1dp"
+    android:layout_marginBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvAssetTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Scene 1 Hero Visual"
+                android:textColor="?attr/themeTextPrimary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tvAssetStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="READY"
+                android:textColor="?attr/themeAccent"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_jarvis_chip"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAssetMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vector Graphic • 1280x720 • Optional"
+            android:textColor="?attr/themeTextSecondary"
+            android:textSize="11sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tvAssetPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Prompt description..."
+            android:textColor="?attr/themeTextMuted"
+            android:textSize="11sp"
+            android:maxLines="3"
+            android:ellipsize="end"
+            android:layout_marginTop="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnAssetCopyPrompt"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Copy Prompt"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAssetToggleRequired"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Required: Off"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnAssetRegenerate"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Regenerate"
+                android:textSize="11sp"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnAssetImport"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Import"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_jarvis_card"
+    android:padding="20dp">
+
+    <!-- Drag Handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="#33FFFFFF" />
+
+    <!-- Title & Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Perimeter Border Lighting"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="16dp"
+        android:text="Continuous 4-sided dynamic glowing light flush with phone edges"
+        android:textColor="#94A3B8"
+        android:textSize="13sp" />
+
+    <!-- Slider 1: Border Thickness -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Borderline Thickness"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tvBorderThicknessVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2.0 dp"
+            android:textColor="#00F0FF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderBorderThickness"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:valueFrom="1.0"
+        android:valueTo="6.0"
+        android:stepSize="0.5"
+        android:value="2.0"
+        app:thumbColor="#00F0FF"
+        app:trackColorActive="#00F0FF"
+        app:trackColorInactive="#334155" />
+
+    <!-- Slider 2: Glow Depth / Spread -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Glow Depth / Spread"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tvGlowDepthVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="6 dp"
+            android:textColor="#7928CA"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderGlowDepth"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:valueFrom="2.0"
+        android:valueTo="16.0"
+        android:stepSize="1.0"
+        android:value="6.0"
+        app:thumbColor="#7928CA"
+        app:trackColorActive="#7928CA"
+        app:trackColorInactive="#334155" />
+
+    <!-- Slider 3: Brightness / Luminous Alpha -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Light Brightness"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tvBrightnessVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="90%"
+            android:textColor="#FF007F"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderBrightness"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:valueFrom="30.0"
+        android:valueTo="100.0"
+        android:stepSize="5.0"
+        android:value="90.0"
+        app:thumbColor="#FF007F"
+        app:trackColorActive="#FF007F"
+        app:trackColorInactive="#334155" />
+
+    <!-- Slider 4: Animation Speed -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Motion Speed"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/tvSpeedVal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Normal (3.2s)"
+            android:textColor="#10B981"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderSpeed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:valueFrom="1600.0"
+        android:valueTo="6000.0"
+        android:stepSize="200.0"
+        android:value="3200.0"
+        app:thumbColor="#10B981"
+        app:trackColorActive="#10B981"
+        app:trackColorInactive="#334155" />
+
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestLighting"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="Test Outside"
+            android:textColor="#00F0FF"
+            app:strokeColor="#00F0FF" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveLighting"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:backgroundTint="#00F0FF"
+            android:text="Save &amp; Apply"
+            android:textColor="#000000"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

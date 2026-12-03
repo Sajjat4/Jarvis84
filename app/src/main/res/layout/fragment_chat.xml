@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/themeBg"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="100dp">
+
+    <!-- Top Navigation Header -->
+    <ImageButton
+        android:id="@+id/btnChatMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_jarvis_icon_square"
+        android:src="@drawable/ic_menu"
+        app:tint="?attr/themeTextPrimary"
+        android:contentDescription="@string/desc_back"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layoutChatHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toTopOf="@id/btnChatMenu"
+        app:layout_constraintBottom_toBottomOf="@id/btnChatMenu"
+        app:layout_constraintStart_toEndOf="@id/btnChatMenu"
+        app:layout_constraintEnd_toStartOf="@id/btnChatSearch">
+
+        <TextView
+            android:id="@+id/tvChatTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Jarvis"
+            android:textColor="?attr/themeTextPrimary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tvChatSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Raw Transcripts • SQLite"
+            android:textColor="?attr/themeTextMuted"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnChatSearch"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_jarvis_icon_square"
+        android:src="@drawable/ic_search"
+        app:tint="?attr/themeTextPrimary"
+        android:contentDescription="@string/desc_search_chat"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnChatCopy" />
+
+    <ImageButton
+        android:id="@+id/btnChatCopy"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_jarvis_icon_square"
+        android:src="@drawable/ic_copy"
+        app:tint="?attr/themeTextPrimary"
+        android:contentDescription="@string/copy_all_transcript"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnChatNew" />
+
+    <ImageButton
+        android:id="@+id/btnChatNew"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_jarvis_icon_square"
+        android:src="@drawable/ic_plus"
+        app:tint="?attr/themeTextPrimary"
+        android:contentDescription="New Chat"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Inline SQLite Transcript Search Bar -->
+    <LinearLayout
+        android:id="@+id/cardSearchContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_jarvis_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="4dp"
+        android:visibility="gone"
+        app:layout_constraintWidth_max="680dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnChatMenu">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_search"
+            android:contentDescription="@null"
+            app:tint="?attr/themeTextMuted"
+            android:layout_marginEnd="8dp" />
+
+        <EditText
+            android:id="@+id/etChatSearch"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/search_transcripts_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="?attr/themeTextPrimary"
+            android:textColorHint="?attr/themeTextMuted"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvSearchMatchCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:textColor="?attr/themeAccent"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnClearChatSearch"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_clear_search"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/themeTextMuted" />
+    </LinearLayout>
+
+    <!-- Chat Messages List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvChatMessages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintWidth_max="680dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardSearchContainer"
+        app:layout_constraintBottom_toTopOf="@id/cardInputContainer" />
+
+    <TextView
+        android:id="@+id/tvChatEmptyState"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:text="@string/no_history"
+        android:textColor="?attr/themeTextMuted"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintWidth_max="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvChatMessages"
+        app:layout_constraintBottom_toBottomOf="@id/rvChatMessages" />
+
+    <!-- Rich Bottom Message Input Container -->
+    <LinearLayout
+        android:id="@+id/cardInputContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_jarvis_card"
+        android:padding="14dp"
+        app:layout_constraintWidth_max="680dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <EditText
+            android:id="@+id/etMessageInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Message Jarvis"
+            android:textColorHint="?attr/themeTextMuted"
+            android:textColor="?attr/themeTextPrimary"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif"
+            android:background="@null"
+            android:minLines="1"
+            android:maxLines="4"
+            android:inputType="textCapSentences|textMultiLine"
+            android:paddingBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <HorizontalScrollView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scrollbars="none"
+                android:layout_marginEnd="6dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- Chip 1: Jarvis Persona -->
+                    <LinearLayout
+                        android:id="@+id/chipPersona"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/bg_jarvis_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingVertical="10dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_nav_chat"
+                            android:contentDescription="@null"
+                            app:tint="?attr/themeTextSecondary"
+                            android:layout_marginEnd="6dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Jarvis"
+                            android:textColor="?attr/themeTextPrimary"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Chip 2: Mode / Code -->
+                    <LinearLayout
+                        android:id="@+id/chipMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/bg_jarvis_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingVertical="10dp"
+                        android:layout_marginEnd="8dp">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_code_chip"
+                            android:contentDescription="@null"
+                            app:tint="?attr/themeTextSecondary"
+                            android:layout_marginEnd="6dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Code"
+                            android:textColor="?attr/themeTextPrimary"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Chip 3: Full Selectable Raw Transcript Viewer -->
+                    <LinearLayout
+                        android:id="@+id/chipRawTranscript"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:background="@drawable/bg_jarvis_chip"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
+                        android:paddingVertical="10dp">
+
+                        <ImageView
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:src="@drawable/ic_copy"
+                            android:contentDescription="@null"
+                            app:tint="?attr/themeTextSecondary"
+                            android:layout_marginEnd="6dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/raw_transcript_chip"
+                            android:textColor="?attr/themeTextPrimary"
+                            android:textSize="12sp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Plus attachment button -->
+            <ImageButton
+                android:id="@+id/btnAttach"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_plus"
+                app:tint="?attr/themeTextSecondary"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="Attach" />
+
+            <!-- Send Button -->
+            <ImageButton
+                android:id="@+id/btnSendMessage"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_jarvis_pill_button"
+                android:src="@drawable/ic_send_up"
+                app:tint="#FFFFFF"
+                android:contentDescription="Send" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

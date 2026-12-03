@@ -1,0 +1,45 @@
+# Gradle files
+.gradle/
+build/
+**/build/
+
+# Local configuration file (sdk.dir, secrets)
+local.properties
+
+# Log files
+*.log
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.shelf/
+
+# Kotlin compiler cache
+.kotlin/
+
+# Compiled binary packages
+*.apk
+*.aab
+*.ap_
+
+# OS garbage
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment secrets (keep *.env.example tracked)
+.env
+.env.*
+!.env.example
+!*/.env.example
+
+# Large prebuilt native archives (auto-fetched into build/deps during Gradle build)
+*.aar
+app/libs/*.aar
+
+# AI Studio internal chat artifacts & uploaded media attachments
+.aistudio/
+public/assets/aistudio/
+

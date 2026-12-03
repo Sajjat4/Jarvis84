@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home_premium_obsidian"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Apple Pure OLED Black Backdrop with Edge-Only Ambient Vignette -->
+    <com.jarvis.assistant.ui.widget.HomeAmbientGlowBackgroundView
+        android:id="@+id/homeAmbientBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Perimeter-Only Ambient Glow Fields (Kept well outside the center 3D Orb zone) -->
+    <View
+        android:id="@+id/glowOrbTopRight"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_marginTop="-120dp"
+        android:layout_marginEnd="-120dp"
+        android:background="@drawable/bg_home_glow_amber_top"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/glowOrbCenterLeft"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_marginStart="-135dp"
+        android:background="@drawable/bg_home_glow_indigo_left"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.22"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <View
+        android:id="@+id/glowOrbBottom"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginBottom="-110dp"
+        android:layout_marginEnd="-100dp"
+        android:background="@drawable/bg_home_glow_copper_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollHomeContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="106dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+    <!-- Top Action Bar (Unified Setup Hub left / Brand center / Circular Smoked-Glass Studios right) -->
+    <FrameLayout
+        android:id="@+id/btnSetupHub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="API Key and Permissions Setup Hub"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layoutSetupHubPill"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_gravity="center_vertical|start"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_home_setup_capsule"
+            android:paddingHorizontal="12dp">
+
+            <View
+                android:id="@+id/dotSetupHubStatus"
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/bg_jarvis_mic_center"
+                android:backgroundTint="#38BDF8" />
+
+            <ImageView
+                android:id="@+id/ivSetupHubShield"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_marginStart="5dp"
+                android:alpha="0.88"
+                android:src="@drawable/ic_settings_shield"
+                app:tint="#F5F5F7"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/tvSetupHubLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:text="SETUP"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvHeaderJarvisLogo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center"
+        android:text="JARVIS"
+        android:textColor="#FFFFFF"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.24"
+        android:maxLines="1"
+        android:includeFontPadding="false"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeMaxTextSize="19sp"
+        app:autoSizeStepGranularity="1sp"
+        android:contentDescription="Jarvis"
+        app:layout_constraintTop_toTopOf="@id/btnSetupHub"
+        app:layout_constraintBottom_toBottomOf="@id/btnSetupHub"
+        app:layout_constraintStart_toEndOf="@id/btnSetupHub"
+        app:layout_constraintEnd_toStartOf="@id/btnTopWebStudio" />
+
+    <ImageButton
+        android:id="@+id/btnTopWebStudio"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="13dp"
+        android:scaleType="fitCenter"
+        android:background="@drawable/bg_home_top_action_squircle"
+        android:src="@drawable/ic_globe_web"
+        app:tint="#F5F5F7"
+        android:contentDescription="@string/desc_open_smart_browser"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnTopVideoStudio" />
+
+    <ImageButton
+        android:id="@+id/btnTopVideoStudio"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="13dp"
+        android:scaleType="fitCenter"
+        android:background="@drawable/bg_home_top_action_squircle"
+        android:src="@drawable/ic_motion_video"
+        app:tint="#F5F5F7"
+        android:contentDescription="Autonomous Motion Video Studio"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Interactive Real-Time Editorial Time-of-Day Greeting Header -->
+    <LinearLayout
+        android:id="@+id/layoutTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="14dp"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="4dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_interactive_greeting_header"
+        app:layout_constraintWidth_max="600dp"
+        app:layout_constraintTop_toBottomOf="@id/btnSetupHub"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginEnd="10dp">
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="Good morning,\nSajjat Hossain"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02"
+                android:lineSpacingMultiplier="1.10"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                android:ellipsize="end"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="19sp"
+                app:autoSizeMaxTextSize="26sp"
+                app:autoSizeStepGranularity="1sp" />
+
+            <TextView
+                android:id="@+id/tvGreetingSubtext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:text="Morning briefing • Systems ready"
+                android:textColor="#9CA3AF"
+                android:textSize="13sp"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:lineSpacingMultiplier="1.15"
+                android:layout_marginTop="5dp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutTimePhaseBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="84dp"
+            android:minHeight="48dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_home_status_pill"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/ivTimePhaseIcon"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_weather_sun"
+                    app:tint="#FBBF24"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/tvLiveClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="8:55 AM"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/plus_jakarta_sans"
+                    android:includeFontPadding="false"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTimePhaseTag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="MORNING"
+                android:textColor="#9CA3AF"
+                android:textSize="9.5sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.09"
+                android:fontFamily="@font/plus_jakarta_sans"
+                android:includeFontPadding="false"
+                android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Center 3D Glowing Particle Orb Stage (Pure black surround so Orb colors shine clearly) -->
+    <FrameLayout
+        android:id="@+id/orbContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_marginTop="0dp"
+        app:layout_constraintHeight_default="spread"
+        app:layout_constraintHeight_min="130dp"
+        app:layout_constraintHeight_max="410dp"
+        app:layout_constraintWidth_max="600dp"
+        app:layout_constraintVertical_bias="0.34"
+        app:layout_constraintTop_toBottomOf="@id/layoutTitle"
+        app:layout_constraintBottom_toTopOf="@id/layoutStatusIndicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <View
+            android:id="@+id/orbHaloRing"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:background="@drawable/bg_jarvis_orb_halo" />
+
+        <WebView
+            android:id="@+id/orbWebView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent" />
+
+        <FrameLayout
+            android:id="@+id/btnKnowledgeLayers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="4dp"
+            android:elevation="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/knowledge_layers_desc">
+
+            <LinearLayout
+                android:id="@+id/layoutKnowledgePill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_home_status_pill"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp">
+
+                <ImageView
+                    android:id="@+id/ivKnowledgeIcon"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:src="@drawable/ic_stack_memory"
+                    app:tint="#D1D1D6"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/tvKnowledgeLayerCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:layout_marginStart="5dp" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Sleek Smoked-Glass Status Pill -->
+    <LinearLayout
+        android:id="@+id/layoutStatusIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/cardWeather"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layoutStatusPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_home_status_pill"
+            android:paddingHorizontal="15dp"
+            android:paddingVertical="7dp">
+
+            <View
+                android:id="@+id/dotStatusGlow"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_jarvis_mic_center"
+                android:backgroundTint="#38BDF8" />
+
+            <TextView
+                android:id="@+id/tvListeningStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TAP ORB TO START"
+                android:textColor="#FFFFFF"
+                android:textSize="11.5sp"
+                android:letterSpacing="0.10"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHoldHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Hold button or orb to power off"
+            android:textColor="#8E8E93"
+            android:textSize="10sp"
+            android:fontFamily="sans-serif"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <!-- Smoked-Glass Weather Card -->
+    <LinearLayout
+        android:id="@+id/cardWeather"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_home_glass_card"
+        android:paddingStart="16dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:layout_marginBottom="10dp"
+        app:layout_constraintWidth_max="600dp"
+        app:layout_constraintBottom_toTopOf="@id/layoutActionGrid"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvTemperature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="--°C"
+            android:textColor="#FFFFFF"
+            android:textSize="23sp"
+            android:fontFamily="sans-serif-medium"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:layout_marginEnd="12dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvWeatherCondition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Detecting Location&#8230;"
+                android:textColor="#FFFFFF"
+                android:textSize="13.5sp"
+                android:fontFamily="sans-serif-medium"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tvWeatherDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tap to refresh live atmosphere"
+                android:textColor="#8E8E93"
+                android:textSize="11.5sp"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/badgeWeatherIcon"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_home_icon_badge_amber">
+
+            <ImageView
+                android:id="@+id/ivWeatherIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_weather_sun"
+                app:tint="#FBBF24"
+                android:contentDescription="Weather" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Quick Action Grid (3 Vertical-Stacked Smoked-Glass Squircle Tiles) -->
+    <LinearLayout
+        android:id="@+id/layoutActionGrid"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintWidth_max="600dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- 1. Screen Share -->
+        <LinearLayout
+            android:id="@+id/btnScreenShareQuick"
+            android:layout_width="0dp"
+            android:layout_height="86dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_home_quick_tile"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Start or stop screen sharing">
+
+            <FrameLayout
+                android:id="@+id/badgeScreenShareIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bg_home_icon_badge_amber">
+
+                <ImageView
+                    android:id="@+id/ivScreenShareIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_screen_share"
+                    app:tint="#F5F5F7"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvScreenShareTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Screen"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tvQuickScreenShareStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Share"
+                android:textColor="#8E8E93"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- 2. Saved Memories -->
+        <LinearLayout
+            android:id="@+id/btnSavedMemories"
+            android:layout_width="0dp"
+            android:layout_height="86dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_home_quick_tile"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <FrameLayout
+                android:id="@+id/badgeMemoriesIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bg_home_icon_badge_amber">
+
+                <ImageView
+                    android:id="@+id/ivMemoriesIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_stack_memory"
+                    app:tint="#F5F5F7"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvMemoriesTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Memories"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tvMemoriesSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Recall Core"
+                android:textColor="#8E8E93"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- 3. Conversation Language -->
+        <LinearLayout
+            android:id="@+id/btnConversationLanguageQuick"
+            android:layout_width="0dp"
+            android:layout_height="86dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_home_quick_tile"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <FrameLayout
+                android:id="@+id/badgeLanguageIcon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginBottom="5dp"
+                android:background="@drawable/bg_home_icon_badge_amber">
+
+                <ImageView
+                    android:id="@+id/ivLanguageIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_settings_language"
+                    app:tint="#F5F5F7"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvLanguageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Language"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tvQuickLanguageStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Auto"
+                android:textColor="#8E8E93"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif"
+                android:singleLine="true"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Prominent Actionable Error Card Overlay (Floats Upon Orb) -->
+    <LinearLayout
+        android:id="@+id/cardLiveError"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_jarvis_error_card"
+        android:padding="20dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:elevation="32dp"
+        android:translationZ="32dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:layout_constraintWidth_max="520dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/ivLiveErrorIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_warning"
+                app:tint="#EF4444" />
+
+            <TextView
+                android:id="@+id/tvLiveErrorTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="API KEY ERROR"
+                android:textColor="#EF4444"
+                android:textSize="14sp"
+                android:letterSpacing="0.08"
+                android:fontFamily="sans-serif-medium"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnDismissLiveError"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                app:tint="#C2B5A8"
+                android:contentDescription="Dismiss" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvLiveErrorMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Google rejected the API key: 400 Bad Request. Please update your API key in Settings."
+            android:textColor="#FFF7ED"
+            android:textSize="13sp"
+            android:lineSpacingExtra="3dp" />
+
+        <Button
+            android:id="@+id/btnFixLiveError"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:paddingHorizontal="20dp"
+            android:text="OPEN API SETTINGS"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_home_amber_cta_pill"
+            app:backgroundTint="@null"
+            android:textColor="#FFFDF9" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="136dp"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="?attr/themeSurface"
+    app:cardCornerRadius="14dp"
+    app:strokeColor="?attr/themeCardBorder"
+    app:strokeWidth="1dp"
+    android:layout_marginEnd="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginBottom="6dp">
+
+            <ImageView
+                android:id="@+id/ivPreUploadThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="#0F172A"
+                android:contentDescription="Uploaded asset preview" />
+
+            <ImageButton
+                android:id="@+id/btnRemovePreUpload"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_jarvis_icon_square"
+                android:src="@drawable/ic_close"
+                app:tint="#FFFFFF"
+                android:padding="6dp"
+                android:contentDescription="Remove uploaded image" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvPreUploadLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Image 1 (Tap to label)"
+            android:textColor="?attr/themeTextPrimary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingVertical="2dp" />
+
+        <CheckBox
+            android:id="@+id/cbIncludePreUpload"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp"
+            android:checked="true"
+            android:text="Use in Video"
+            android:textColor="?attr/themeTextSecondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

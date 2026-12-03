@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Blob Avatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent !important; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .avatar-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(16, 185, 129, 0.35)); }
+  .bot-float { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: squish 2.6s ease-in-out infinite; }
+  @keyframes squish { 0%,100%{transform:scale(1,1);} 50%{transform:scale(1.06,0.94);} }
+  .hopping { animation: hop 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important; }
+  @keyframes hop { 0%{transform:scale(1,1) translateY(0);} 20%{transform:scale(1.18,0.82) translateY(4px);} 50%{transform:scale(0.86,1.16) translateY(-13px);} 100%{transform:scale(1,1) translateY(0);} }
+  svg { width: 72px; height: 72px; overflow: visible; }
+  .blinking .eye { transform: scaleY(0.1) !important; }
+  .eye { transform-origin: center; transition: transform 0.16s ease; }
+  .state-speaking .bot-float { animation: speak 0.4s ease-in-out infinite alternate; }
+  @keyframes speak { from{transform:scale(1.05,0.95);} to{transform:scale(0.95,1.05);} }
+</style>
+</head>
+<body>
+<div class="avatar-container" id="avatarRoot">
+  <div class="bot-float" id="botFloat">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="24" width="64" height="58" rx="28" fill="#10B981" stroke="#D1FAE5" stroke-width="2"/>
+      <circle cx="32" cy="58" r="4" fill="#FB7185" opacity="0.55"/>
+      <circle cx="68" cy="58" r="4" fill="#FB7185" opacity="0.55"/>
+      <circle class="eye" cx="38" cy="50" r="4.6" fill="#064E3B"/>
+      <circle class="eye" cx="62" cy="50" r="4.6" fill="#064E3B"/>
+      <circle cx="36.6" cy="48.5" r="1.6" fill="#FFFFFF"/>
+      <circle cx="60.6" cy="48.5" r="1.6" fill="#FFFFFF"/>
+      <path id="mouth" d="M44 58 Q50 63 56 58" stroke="#064E3B" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('avatarRoot');
+  const botFloat = document.getElementById('botFloat');
+  const mouth = document.getElementById('mouth');
+  window.__avatarReady = true;
+  window.setAvatarState = function(s) {
+    const st = (s || 'idle').toLowerCase();
+    root.className = 'avatar-container state-' + st;
+    mouth.setAttribute('d', st === 'speaking' ? 'M44 57 Q50 66 56 57' : 'M44 58 Q50 63 56 58');
+  };
+  window.triggerHop = function() {
+    botFloat.classList.remove('hopping'); void botFloat.offsetWidth; botFloat.classList.add('hopping');
+    setTimeout(() => botFloat.classList.remove('hopping'), 650);
+  };
+  (function blink(){ setTimeout(() => { root.classList.add('blinking'); setTimeout(() => { root.classList.remove('blinking'); blink(); }, 150); }, 2500 + Math.random()*2400); })();
+  root.addEventListener('click', () => window.triggerHop());
+</script>
+</body>
+</html>

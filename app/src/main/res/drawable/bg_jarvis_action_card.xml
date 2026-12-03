@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/themeAccentLight">
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="24dp" />
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="#55FFFFFF"
+                        android:centerColor="?attr/themeCardBorder"
+                        android:endColor="#1AFFFFFF" />
+                </shape>
+            </item>
+            <item
+                android:left="1.1dp"
+                android:top="1.1dp"
+                android:right="1.1dp"
+                android:bottom="1.1dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="23dp" />
+                    <gradient
+                        android:type="linear"
+                        android:angle="135"
+                        android:startColor="?attr/themeCardGlassStart"
+                        android:endColor="?attr/themeCardGlassEnd" />
+                    <stroke
+                        android:width="0.7dp"
+                        android:color="?attr/themeCardBorder" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

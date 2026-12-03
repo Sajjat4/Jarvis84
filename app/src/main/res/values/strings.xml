@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="overlay_edges">
+        <item>Right</item>
+        <item>Left</item>
+        <item>Top</item>
+        <item>Bottom</item>
+    </string-array>
+    <string-array name="avatar_styles">
+        <item>Droid</item>
+        <item>Grok Bot</item>
+        <item>Grok Chibi</item>
+        <item>Cat</item>
+        <item>Ghost</item>
+        <item>Alien</item>
+        <item>Flower</item>
+        <item>Star</item>
+        <item>Cloud</item>
+        <item>Drop</item>
+        <item>Blob</item>
+        <item>Mech</item>
+        <item>Classic</item>
+        <item>Neon</item>
+        <item>Cosmic</item>
+        <item>Minimal</item>
+        <item>Pixel</item>
+        <item>Hexagon</item>
+        <item>Triangle</item>
+        <item>Circle</item>
+        <item>Square</item>
+        <item>Pebble</item>
+        <item>Pill</item>
+        <item>Puddle</item>
+    </string-array>
+    <string-array name="sound_profiles">
+        <item>Cyber Neon</item>
+        <item>Cute Chibi</item>
+        <item>Deep Mech</item>
+        <item>Hyper Pulse</item>
+        <item>Soft Ambient</item>
+        <item>Retro 8-Bit</item>
+    </string-array>
+    <string-array name="animation_speeds">
+        <item>Slow</item>
+        <item>Normal</item>
+        <item>Fast</item>
+    </string-array>
+    <string-array name="color_themes">
+        <item>Blue</item>
+        <item>Purple</item>
+        <item>Green</item>
+        <item>Pink</item>
+        <item>Orange</item>
+    </string-array>
+    <string name="app_name">JARVIS</string>
+    <string name="jarvis_title">JARVIS</string>
+
+    <string name="state_idle">IDLE</string>
+    <string name="state_listening">LISTENING</string>
+    <string name="state_thinking">THINKING</string>
+    <string name="state_speaking">SPEAKING</string>
+
+    <string name="btn_on">ON</string>
+    <string name="btn_off">OFF</string>
+    <string name="status_ready">READY</string>
+    <string name="status_live">LIVE</string>
+    <string name="status_connecting">CONNECTING&#8230;</string>
+    <string name="status_disconnected">OFFLINE</string>
+
+    <string name="settings_title">SETTINGS</string>
+    <string name="api_key_label">Gemini API Key</string>
+    <string name="api_key_hint">Paste your Gemini API key</string>
+    <string name="model_label">AI Model</string>
+    <string name="voice_label">Voice</string>
+    <string name="personality_label">Personality</string>
+    <string name="username_label">User Name</string>
+    <string name="username_hint">e.g. Tony Stark, Sir, Boss (optional)</string>
+
+    <string name="chat_history_title">Conversation History</string>
+    <string name="no_history">No conversation turns yet.</string>
+    <string name="no_search_matches">No matching transcripts found.</string>
+    <string name="clear_history">Clear History</string>
+    <string name="search_transcripts_hint">Search raw transcripts&#8230;</string>
+    <string name="desc_search_chat">Search conversation history</string>
+    <string name="desc_clear_search">Clear search</string>
+    <string name="raw_transcript_chip">Raw Log</string>
+    <string name="raw_transcript_dialog_title">Full Raw Transcript</string>
+    <string name="copy_all_transcript">Copy Full Transcript</string>
+    <string name="copy_filtered_transcript">Copy Matches</string>
+    <string name="close_dialog">Close</string>
+    <string name="copied_full_transcript">Full raw transcript copied</string>
+    <string name="copied_filtered_transcript">Matching transcripts copied</string>
+    <string name="no_transcript_to_copy">No conversation transcript to copy yet</string>
+    <string name="desc_copy_turn">Copy full turn</string>
+
+    <string name="assistant_mode">Assistant Mode</string>
+    <string name="history_label">History</string>
+    <string name="desc_mute_mic">Mute or Unmute Mic</string>
+    <string name="desc_back">Back</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_paste">Paste from clipboard</string>
+    <string name="chat_label_you">YOU</string>
+    <string name="chat_label_jarvis">JARVIS</string>
+
+    <string name="accessibility_service_desc">Provides automation for sending WhatsApp messages and executing approved hands-free actions for JARVIS.</string>
+    <string name="memory_title">MEMORY CORE</string>
+    <string name="memory_subtitle">Long-Term &amp; Contextual Knowledge</string>
+    <string name="search_memories">Search memories&#8230;</string>
+    <string name="add_memory">Add Memory</string>
+    <string name="no_memories">No memories recorded yet.</string>
+    <string name="category_all">All</string>
+    <string name="category_personal">Personal</string>
+    <string name="category_preferences">Preferences</string>
+    <string name="category_contacts">Contacts</string>
+    <string name="category_routines">Routines</string>
+    <string name="category_notes">Notes</string>
+
+    <string name="knowledge_graph_title">Knowledge Graph</string>
+    <string name="close_knowledge_inspector">Close knowledge graph inspector</string>
+    <string name="open_memory_core">Open Memory Core</string>
+    <string name="knowledge_layers_desc">Inspect connected knowledge layers</string>
+
+    <string name="reliability_checklist_title">Always-On Reliability</string>
+    <string name="reliability_checklist_subtitle">Background survival, OEM battery &amp; wake health score</string>
+    <string name="wake_test_title">Test Wake Word</string>
+    <string name="wake_test_subtitle">Live RMS meter, partial transcripts, lexicon &amp; latency</string>
+    <string name="wake_channel_standby_name">JARVIS Always-On Standby</string>
+    <string name="wake_channel_standby_desc">Silent persistent status for offline wake-word listening</string>
+    <string name="wake_channel_attention_name">JARVIS Wake Alerts</string>
+    <string name="wake_channel_attention_desc">Important alerts when background microphone access needs tapping to resume</string>
+    <string name="wake_action_pause">Pause</string>
+    <string name="wake_action_open">Open</string>
+    <string name="wake_action_resume">Resume Listening</string>
+    <string name="wake_rearm_listener">Start / Re-arm Standby Listener</string>
+    <string name="wake_copy_diagnostics">Copy Diagnostic Log</string>
+    <string name="wake_prune_now">Prune Old Clips Now</string>
+
+    <string name="desc_vision_camera">ভিশন ক্যামেরা খুলুন</string>
+    <string name="desc_close_camera">ভিশন ক্যামেরা বন্ধ করুন</string>
+    <string name="desc_capture_vision">ছবি তুলে বিশ্লেষণ করুন</string>
+    <string name="desc_switch_camera">ক্যামেরা লেন্স পরিবর্তন করুন</string>
+    <string name="desc_toggle_flash">ফ্ল্যাশ লাইট চালু বা বন্ধ করুন</string>
+    <string name="desc_clear_marks">সব চিহ্ন মুছে ফেলুন</string>
+    <string name="desc_correct_selected_marks">ভুল চিহ্ন ঠিক করুন</string>
+    <string name="label_correct_marks_short">ঠিক করো</string>
+    <string name="desc_study_view">স্টাডি টিচিং ভিউ খুলুন</string>
+    <string name="desc_quiz_pause">কুইজ বিরতি দিন</string>
+    <string name="desc_quiz_resume">কুইজ চালিয়ে যান</string>
+    <string name="desc_quiz_stop">কুইজ থামান</string>
+    <string name="desc_quiz_skip">পরবর্তী ধাপে যান</string>
+    <string name="desc_quiz_repeat">আবার শোনান</string>
+    <string name="desc_quiz_next_step">পরবর্তী ব্যাখ্যায় যান</string>
+    <string name="desc_quiz_continuous">কন্টিনিউয়াস মোড চালু করুন</string>
+    <string name="desc_toggle_mic">মাইক্রোফোন চালু বা বন্ধ করুন</string>
+    <string name="desc_close_status">স্ট্যাটাস ভিউ বন্ধ করুন</string>
+    <string name="desc_toggle_audio_sync">অডিও সিঙ্ক চালু বা বন্ধ করুন</string>
+    <string name="desc_start_quiz">ইন্টারেক্টিভ কুইজ শুরু করুন</string>
+    <string name="desc_retry_action">আবার চেষ্টা করুন</string>
+    <string name="desc_dismiss_error">বার্তা সরান</string>
+    <string name="desc_smart_pointer">স্মার্ট টিচিং পয়েন্টার</string>
+
+    <string name="study_session_default_title">অধ্যয়ন সেশন</string>
+    <string name="study_passage_active_title">সক্রিয় পাঠ্যাংশ</string>
+    <string name="study_section_prefix">অংশ %1$d</string>
+
+    <string name="status_standby_title">জারভিস • স্ট্যান্ডবাই</string>
+    <string name="status_live_title">জারভিস • %1$s</string>
+    <string name="status_quiz_active">কুইজ চলছে</string>
+    <string name="status_continuous_active">কন্টিনিউয়াস মোড চলছে</string>
+    <string name="status_audio_sync_active">অডিও সিঙ্ক • %1$s</string>
+    <string name="status_default_hint">ভয়েসের জন্য অর্ব ধরুন • ভিশনের জন্য ক্যামেরায় ট্যাপ করুন</string>
+
+    <string name="quiz_correct_feedback">সঠিক উত্তর!</string>
+    <string name="quiz_wrong_feedback">ভুল উত্তর</string>
+    <string name="quiz_waiting_next_command">পরবর্তী কমান্ডের জন্য অপেক্ষা করছে…</string>
+    <string name="quiz_continuous_badge">কন্টিনিউয়াস</string>
+    <string name="quiz_step_by_step_badge">ধাপে ধাপে</string>
+
+    <string name="perm_camera_rationale_bn">বই, খাতার লেখা, অঙ্ক ও ছোট জিনিস লাইভ দেখে শেখাতে ক্যামেরা পারমিশন প্রয়োজন।</string>
+    <string name="perm_camera_denied_fallback_bn">ক্যামেরা পারমিশন দেওয়া হয়নি। সেটিংস থেকে অনুমতি দিন অথবা স্টাডি ভিউ ব্যবহার করুন।</string>
+    <string name="perm_mic_rationale_bn">ভয়েস কমান্ড ও কন্টিনিউয়াস পড়াশোনার জন্য মাইক্রোফোন পারমিশন প্রয়োজন।</string>
+    <string name="perm_overlay_rationale_bn">অন্য অ্যাপের ওপর স্মার্ট পয়েন্টার ও হাইলাইট দেখাতে ওভারলে পারমিশন প্রয়োজন।</string>
+    <string name="perm_overlay_denied_fallback_bn">ওভারলে পারমিশন না থাকায় ইন-অ্যাপ স্টাডি ভিউতে দেখানো হচ্ছে।</string>
+    <string name="perm_open_settings_bn">সেটিংস খুলুন</string>
+    <string name="perm_grant_camera_bn">ক্যামেরা অনুমতি দিন</string>
+
+    <string name="err_target_not_found_bn">টার্গেট খুঁজে পাওয়া যায়নি। স্ক্রিন স্ক্রল করে আবার চেষ্টা করুন।</string>
+    <string name="err_vision_api_key_missing_bn">ভিশন বিশ্লেষণের জন্য জেমিনি API কী সেট করা নেই। সেটিংস থেকে কী যোগ করুন।</string>
+    <string name="err_vision_analysis_failed_bn">ছবি বিশ্লেষণ করা যায়নি। পরিষ্কার আলোতে আবার চেষ্টা করুন।</string>
+    <string name="err_vision_no_frame_bn">ক্যামেরা ফ্রেম প্রস্তুত নয়। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="err_camera_init_failed_bn">ক্যামেরা চালু করা যায়নি। আবার চেষ্টা করুন।</string>
+
+    <string name="elevenlabs_api_key_label">ElevenLabs API Key (ঐচ্ছিক)</string>
+    <string name="elevenlabs_api_key_hint">নিখুঁত শব্দ-সময় সিঙ্কের জন্য ElevenLabs কী দিন</string>
+
+    <string name="offline_hub_title_bn">অফলাইন AI হাব</string>
+    <string name="offline_hub_subtitle_bn">Gemma • Qwen • Whisper PCM • Neural TTS</string>
+    <string name="desc_back_bn">পিছনে যান</string>
+    <string name="desc_cancel_download_bn">ডাউনলোড বাতিল করুন</string>
+    <string name="desc_delete_model_bn">মডেল মুছে ফেলুন</string>
+    <string name="desc_offline_hub_bn">অফলাইন AI হাব খুলুন</string>
+    <string name="offline_hw_ram_desc_bn">ডিভাইসের র‍্যাম এবং স্টোরেজ তথ্য</string>
+
+    <string name="pref_step_status_title">প্রতিটি ধাপের ভয়েস স্ট্যাটাস</string>
+    <string name="pref_step_status_subtitle">কাজ চলার সময় জারভিসের নিজস্ব ভয়েসে প্রতিটি ধাপ জানাবে</string>
+    <string name="status_step_status_enabled_bn">প্রতিটি ধাপের ভয়েস স্ট্যাটাস চালু করা হয়েছে</string>
+    <string name="status_step_status_disabled_bn">প্রতিটি ধাপের ভয়েস স্ট্যাটাস বন্ধ করা হয়েছে</string>
+
+    <string name="island_orb_desc_bn">জারভিস ভয়েস অর্ব — প্রসারিত করতে ট্যাপ করুন</string>
+    <string name="island_screen_share_desc_bn">স্ক্রিন শেয়ার চালু বা বন্ধ করুন</string>
+    <string name="island_pause_resume_desc_bn">কথোপকথন বিরতি বা চালু করুন</string>
+    <string name="island_stop_auto_desc_bn">চলমান অটোমেশন থামান</string>
+    <string name="island_end_call_desc_bn">ভয়েস সেশন বন্ধ করুন</string>
+    <string name="island_open_app_desc_bn">জারভিস মূল অ্যাপ খুলুন</string>
+    <string name="island_screen_share_badge_desc_bn">স্ক্রিন শেয়ার চালু আছে</string>
+    <string name="island_sharing">স্ক্রিন শেয়ার বন্ধ করুন</string>
+    <string name="island_screen_share">স্ক্রিন শেয়ার চালু করুন</string>
+    <string name="island_pause">কথোপকথন বিরতি দিন</string>
+    <string name="island_resume">কথোপকথন আবার শুরু করুন</string>
+    <string name="island_stop_auto">চলমান অটোমেশন থামান</string>
+    <string name="island_end_call">ভয়েস সেশন বন্ধ করুন</string>
+    <string name="island_more">জারভিস মূল অ্যাপ খুলুন</string>
+
+    <string name="screen_share_activated_bn">স্ক্রিন শেয়ার চালু হয়েছে</string>
+    <string name="screen_share_failed_bn">স্ক্রিন শেয়ার চালু করা যায়নি</string>
+    <string name="screen_share_cancelled_bn">স্ক্রিন শেয়ার বাতিল করা হয়েছে</string>
+    <string name="screen_share_unsupported_bn">এই ডিভাইসে স্ক্রিন শেয়ার সমর্থিত নয়</string>
+
+    <string name="desc_book_continuous_bn">বইয়ের লাইন একটানা পড়ে বোঝান</string>
+    <string name="desc_book_next_line_bn">পরবর্তী লাইনে যান</string>
+    <string name="err_grounding_failed_bn">স্ক্রিনের অংশটি স্পষ্টভাবে শনাক্ত করা যায়নি। আবার চেষ্টা করুন।</string>
+
+    <string name="offline_download_channel_name">অফলাইন AI মডেল ডাউনলোড</string>
+    <string name="offline_download_channel_desc">ব্যাকগ্রাউন্ডে মডেল ডাউনলোড ও ইনস্টলের অগ্রগতি দেখায়</string>
+    <string name="offline_download_preparing_bn">মডেল ডাউনলোড প্রস্তুত হচ্ছে…</string>
+    <string name="offline_download_title_bn">ডাউনলোড হচ্ছে: %1$s</string>
+    <string name="offline_download_installing_bn">ইনস্টল হচ্ছে: %1$s</string>
+    <string name="offline_download_complete_bn">%1$s প্রস্তুত হয়েছে (Downloads/JarvisModels)</string>
+    <string name="offline_download_failed_bn">ডাউনলোড ব্যর্থ: %1$s</string>
+    <string name="offline_download_cancel_bn">বাতিল</string>
+    <string name="offline_download_started_toast_bn">ব্যাকগ্রাউন্ডে ডাউনলোড শুরু হয়েছে — অ্যাপ বন্ধ করলেও চলবে</string>
+    <string name="offline_storage_downloads_hint_bn">ডাউনলোড করা মডেল স্বয়ংক্রিয়ভাবে Downloads/JarvisModels ফোল্ডারেও সংরক্ষিত থাকে।</string>
+
+    <string name="vision_status_active">Vision Active</string>
+    <string name="vision_status_paused">Paused</string>
+    <string name="vision_filter_all">All</string>
+    <string name="vision_filter_hand">Hand</string>
+    <string name="vision_filter_pen">Pen</string>
+    <string name="vision_filter_objects">Objects</string>
+    <string name="vision_filter_clear">Clear</string>
+    <string name="desc_vision_track_toggle">রিয়েল-টাইম ট্র্যাকিং চালু বা বন্ধ করুন</string>
+    <string name="desc_vision_filter_rail">দৃশ্যমান বস্তু ফিল্টার মেনু</string>
+
+    <string name="title_jarvis_browser">JARVIS Smart Browser</string>
+    <string name="browser_service_channel_name">JARVIS Smart Browser Automation</string>
+    <string name="browser_service_channel_desc">Shows silent background progress for automated browser workflows</string>
+    <string name="browser_handover_alert_channel_name">JARVIS Browser Action Alerts</string>
+    <string name="browser_handover_alert_channel_desc">Alerts only when Captcha, 2FA, OAuth, or password handover needs your input</string>
+    <string name="browser_handover_password_prompt">Sign-in card ready — tap to unlock &amp; confirm login</string>
+    <string name="browser_notif_active_title">Smart Browser • %1$s</string>
+    <string name="browser_notif_handover_title">Action Needed • %1$s</string>
+    <string name="browser_notif_done_title">Browser Ready • %1$s</string>
+    <string name="browser_url_hint">Enter URL or task target…</string>
+    <string name="browser_action_done">Done</string>
+    <string name="browser_action_pause">Pause</string>
+    <string name="browser_action_resume">Resume</string>
+    <string name="browser_action_stop">Stop</string>
+    <string name="browser_password_card_subtitle">Verified origin • Android Keystore protected</string>
+    <string name="browser_use_saved_login">Use saved Keystore login</string>
+    <string name="browser_email_label">Gmail / Email</string>
+    <string name="browser_password_label">Password</string>
+    <string name="browser_save_encrypted_label">Save encrypted for this exact site</string>
+    <string name="browser_manual_signin">Manual Sign-In</string>
+    <string name="browser_submit_credentials">Submit</string>
+    <string name="desc_password_card_lock">Verified site security lock</string>
+    <string name="desc_use_saved_credential">Fill saved Keystore credential</string>
+    <string name="desc_toggle_password_visibility">Show or hide password</string>
+    <string name="desc_blocked_ads_badge">Blocked ads and pop-ups count</string>
+    <string name="desc_done_handover">Mark manual verification complete and resume</string>
+    <string name="desc_toggle_data_saver">Toggle Data Saver ad and video filter</string>
+    <string name="desc_reload_page">Reload current page</string>
+    <string name="desc_start_browser_automation">Start smart browser automation</string>
+    <string name="desc_open_smart_browser">Open JARVIS Smart Browser</string>
+    <string name="desc_interactive_greeting_header">Time of day greeting and live daily briefing</string>
+</resources>

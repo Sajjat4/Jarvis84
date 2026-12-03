@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_jarvis_card"
+    android:padding="14dp"
+    android:layout_marginBottom="10dp">
+
+    <!-- Top Badge + Source + Timestamp Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvOutcomeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REJECTED"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:background="@drawable/bg_jarvis_status_badge"
+            android:textColor="?attr/themeAccent" />
+
+        <TextView
+            android:id="@+id/tvSourceBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="STANDBY"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:background="@drawable/bg_jarvis_status_badge"
+            android:textColor="?attr/themeTextMuted" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvTimestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="14:32:08"
+            android:textColor="?attr/themeTextMuted"
+            android:textSize="11sp"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <!-- What Vosk / System Heard -->
+    <TextView
+        android:id="@+id/tvRecognizedText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Heard: &quot;hey jarvis&quot;"
+        android:textColor="?attr/themeTextPrimary"
+        android:textSize="15sp"
+        android:fontFamily="sans-serif-medium"
+        android:textStyle="bold" />
+
+    <!-- Diagnostic Explanation -->
+    <TextView
+        android:id="@+id/tvDiagnosticReason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Confidence fell below sensitivity threshold."
+        android:textColor="?attr/themeTextSecondary"
+        android:textSize="12.5sp"
+        android:lineSpacingExtra="2dp" />
+
+    <!-- Audio Player Controls Row -->
+    <LinearLayout
+        android:id="@+id/layoutAudioPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_jarvis_row_item"
+        android:padding="8dp">
+
+        <ImageButton
+            android:id="@+id/btnPlayPause"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_jarvis_icon_square"
+            android:src="@drawable/ic_voice_play"
+            app:tint="?attr/themeAccent"
+            android:contentDescription="Play or stop captured wake call audio" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="10dp">
+
+            <ProgressBar
+                android:id="@+id/progressPlayback"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:max="1000"
+                android:progress="0"
+                android:progressTint="?attr/themeAccent" />
+
+            <TextView
+                android:id="@+id/tvAudioMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="1.4s • 45 KB • Built-in Mic"
+                android:textColor="?attr/themeTextMuted"
+                android:textSize="11sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnShareWav"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_jarvis_icon_square"
+            android:src="@drawable/ic_share"
+            app:tint="?attr/themeTextPrimary"
+            android:contentDescription="Share captured WAV audio clip" />
+
+        <ImageButton
+            android:id="@+id/btnDeleteRecord"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_jarvis_icon_square"
+            android:src="@drawable/ic_delete"
+            app:tint="#EF4444"
+            android:contentDescription="Delete this wake call recording" />
+    </LinearLayout>
+
+    <!-- Non-audio action bar for metadata-only events (SYSTEM_ASSIST / ENGINE_ERROR) -->
+    <LinearLayout
+        android:id="@+id/layoutMetadataActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvMetadataNote"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="System trigger log (no PCM clip)"
+            android:textColor="?attr/themeTextMuted"
+            android:textSize="11.5sp" />
+
+        <ImageButton
+            android:id="@+id/btnDeleteMetaOnly"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_jarvis_icon_square"
+            android:src="@drawable/ic_delete"
+            app:tint="#EF4444"
+            android:contentDescription="Delete this log entry" />
+    </LinearLayout>
+
+    <!-- Acoustic & Runtime Telemetry Block -->
+    <TextView
+        android:id="@+id/tvTelemetryMetrics"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="rawRMS=0.012 | boostRMS=0.068 | gain=5.4x | floor=0.002 | gate=0.004 | conf=0.62 | sens=Normal"
+        android:textColor="?attr/themeTextMuted"
+        android:textSize="10.5sp"
+        android:fontFamily="monospace"
+        android:lineSpacingExtra="2dp" />
+
+</LinearLayout>

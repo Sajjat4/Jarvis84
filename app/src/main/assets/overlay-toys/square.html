@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Square Avatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent !important; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .avatar-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.35)); }
+  .bot-float { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: bob 3.0s ease-in-out infinite; transform-origin: center bottom; }
+  @keyframes bob { 0%,100%{ transform: translateY(0) rotate(0); } 50%{ transform: translateY(-4px) rotate(-1.5deg); } }
+  .hopping { animation: hop 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important; }
+  @keyframes hop { 0%{transform:scale(1,1) translateY(0);} 18%{transform:scale(1.16,0.84) translateY(4px);} 48%{transform:scale(0.9,1.14) translateY(-13px);} 100%{transform:scale(1,1) translateY(0);} }
+  svg { width: 70px; height: 70px; overflow: visible; }
+  .eye { transition: transform 0.16s ease, fill 0.25s ease; transform-origin: center; }
+  .blinking .eye { transform: scaleY(0.08) !important; }
+  .state-listening .glow-ring { stroke: #38BDF8; opacity: 0.9; }
+  .state-speaking .bot-float { animation: speak 0.42s ease-in-out infinite alternate; }
+  .state-thinking .glow-ring { stroke: #FBBF24; opacity: 0.9; }
+  .state-success .glow-ring { stroke: #10B981; opacity: 0.95; }
+  .state-failed .glow-ring { stroke: #EF4444; opacity: 0.95; }
+  @keyframes speak { from{transform:translateY(-2px) scale(1.03);} to{transform:translateY(2px) scale(0.98);} }
+</style>
+</head>
+<body>
+<div class="avatar-container" id="avatarRoot">
+  <div class="bot-float" id="botFloat">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sqGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#88EAFF"/>
+          <stop offset="100%" stop-color="#21A9DC"/>
+        </linearGradient>
+      </defs>
+      <rect class="glow-ring" x="14" y="14" width="72" height="72" rx="18" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.35"/>
+      <rect x="20" y="20" width="60" height="60" rx="14" fill="url(#sqGrad)" stroke="#E0F7FF" stroke-width="1.8"/>
+      <ellipse cx="33" cy="58" rx="4.5" ry="2.6" fill="#F472B6" opacity="0.45"/>
+      <ellipse cx="67" cy="58" rx="4.5" ry="2.6" fill="#F472B6" opacity="0.45"/>
+      <g id="eyes">
+        <circle class="eye" cx="39" cy="48" r="4.8" fill="#0F172A"/>
+        <circle class="eye" cx="61" cy="48" r="4.8" fill="#0F172A"/>
+        <circle cx="37.5" cy="46.2" r="1.6" fill="#FFFFFF"/>
+        <circle cx="59.5" cy="46.2" r="1.6" fill="#FFFFFF"/>
+      </g>
+      <path id="mouth" d="M42 60 Q50 67 58 60" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('avatarRoot');
+  const botFloat = document.getElementById('botFloat');
+  const mouth = document.getElementById('mouth');
+  window.__avatarReady = true;
+  window.setAvatarState = function(s) {
+    const st = (s || 'idle').toLowerCase();
+    root.className = 'avatar-container state-' + st;
+    mouth.setAttribute('d', st === 'speaking' ? 'M44 60 Q50 69 56 60' : st === 'failed' ? 'M43 65 Q50 58 57 65' : 'M42 60 Q50 67 58 60');
+  };
+  window.triggerHop = function() {
+    botFloat.classList.remove('hopping');
+    void botFloat.offsetWidth;
+    botFloat.classList.add('hopping');
+    setTimeout(() => botFloat.classList.remove('hopping'), 650);
+  };
+  (function blink(){
+    setTimeout(() => {
+      root.classList.add('blinking');
+      setTimeout(() => { root.classList.remove('blinking'); blink(); }, 150);
+    }, 2400 + Math.random() * 2400);
+  })();
+  root.addEventListener('click', () => window.triggerHop());
+</script>
+</body>
+</html>

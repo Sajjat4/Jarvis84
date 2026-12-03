@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Flower Avatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent !important; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .avatar-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(52, 211, 153, 0.35)); }
+  .bot-float { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+  .petals { transform-origin: 50px 50px; animation: spinSlow 14s linear infinite; }
+  @keyframes spinSlow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .hopping { animation: hop 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important; }
+  @keyframes hop { 0%{transform:scale(1,1) translateY(0);} 20%{transform:scale(1.16,0.84) translateY(4px);} 50%{transform:scale(0.88,1.15) translateY(-13px);} 100%{transform:scale(1,1) translateY(0);} }
+  svg { width: 72px; height: 72px; overflow: visible; }
+  .blinking .eye { transform: scaleY(0.1) !important; }
+  .eye { transform-origin: center; transition: transform 0.16s ease; }
+  .state-speaking .bot-float { animation: speak 0.4s ease-in-out infinite alternate; }
+  @keyframes speak { from{transform:translateY(-2px) scale(1.03);} to{transform:translateY(2px) scale(0.97);} }
+</style>
+</head>
+<body>
+<div class="avatar-container" id="avatarRoot">
+  <div class="bot-float" id="botFloat">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g class="petals" fill="#34D399" stroke="#D1FAE5" stroke-width="1.2">
+        <circle cx="50" cy="22" r="15"/><circle cx="74" cy="36" r="15"/><circle cx="74" cy="64" r="15"/>
+        <circle cx="50" cy="78" r="15"/><circle cx="26" cy="64" r="15"/><circle cx="26" cy="36" r="15"/>
+      </g>
+      <circle cx="50" cy="50" r="22" fill="#FDE047" stroke="#FEF9C3" stroke-width="2"/>
+      <circle class="eye" cx="42" cy="48" r="3.8" fill="#1E293B"/>
+      <circle class="eye" cx="58" cy="48" r="3.8" fill="#1E293B"/>
+      <path id="mouth" d="M44 55 Q50 61 56 55" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('avatarRoot');
+  const botFloat = document.getElementById('botFloat');
+  const mouth = document.getElementById('mouth');
+  window.__avatarReady = true;
+  window.setAvatarState = function(s) {
+    const st = (s || 'idle').toLowerCase();
+    root.className = 'avatar-container state-' + st;
+    mouth.setAttribute('d', st === 'speaking' ? 'M44 54 Q50 63 56 54' : 'M44 55 Q50 61 56 55');
+  };
+  window.triggerHop = function() {
+    botFloat.classList.remove('hopping'); void botFloat.offsetWidth; botFloat.classList.add('hopping');
+    setTimeout(() => botFloat.classList.remove('hopping'), 650);
+  };
+  (function blink(){ setTimeout(() => { root.classList.add('blinking'); setTimeout(() => { root.classList.remove('blinking'); blink(); }, 150); }, 2500 + Math.random()*2500); })();
+  root.addEventListener('click', () => window.triggerHop());
+</script>
+</body>
+</html>

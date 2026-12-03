@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Ghost Avatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent !important; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .avatar-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(148, 163, 184, 0.42)); }
+  .bot-float { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: hover 2.8s ease-in-out infinite; }
+  @keyframes hover { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-6px); } }
+  .hopping { animation: hop 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important; }
+  @keyframes hop { 0%{transform:scale(1,1) translateY(0);} 20%{transform:scale(1.16,0.84) translateY(4px);} 50%{transform:scale(0.88,1.15) translateY(-14px);} 100%{transform:scale(1,1) translateY(0);} }
+  svg { width: 72px; height: 72px; overflow: visible; }
+  .eye { transform-origin: center; transition: transform 0.16s ease; }
+  .blinking .eye { transform: scaleY(0.1) !important; }
+  .state-listening .ghost-body { stroke: #38BDF8; }
+  .state-speaking .bot-float { animation: speak 0.4s ease-in-out infinite alternate; }
+  .state-thinking .ghost-body { stroke: #FBBF24; }
+  .state-success .ghost-body { stroke: #10B981; }
+  .state-failed .ghost-body { stroke: #EF4444; }
+  @keyframes speak { from{transform:translateY(-3px) scale(1.03);} to{transform:translateY(2px) scale(0.97);} }
+</style>
+</head>
+<body>
+<div class="avatar-container" id="avatarRoot">
+  <div class="bot-float" id="botFloat">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ghostGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#CBD5E1"/>
+        </linearGradient>
+      </defs>
+      <path class="ghost-body" d="M22 52 C22 25 78 25 78 52 L78 82 Q69 72 60 82 Q50 72 40 82 Q31 72 22 82 Z" fill="url(#ghostGrad)" stroke="#E2E8F0" stroke-width="2.2"/>
+      <circle cx="33" cy="54" r="4.5" fill="#FB7185" opacity="0.55"/>
+      <circle cx="67" cy="54" r="4.5" fill="#FB7185" opacity="0.55"/>
+      <circle class="eye" cx="39" cy="46" r="4.8" fill="#0F172A"/>
+      <circle class="eye" cx="61" cy="46" r="4.8" fill="#0F172A"/>
+      <circle cx="37.6" cy="44.3" r="1.7" fill="#FFFFFF"/>
+      <circle cx="59.6" cy="44.3" r="1.7" fill="#FFFFFF"/>
+      <path id="mouth" d="M45 55 Q50 60 55 55" stroke="#0F172A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('avatarRoot');
+  const botFloat = document.getElementById('botFloat');
+  const mouth = document.getElementById('mouth');
+  window.__avatarReady = true;
+  window.setAvatarState = function(s) {
+    const st = (s || 'idle').toLowerCase();
+    root.className = 'avatar-container state-' + st;
+    mouth.setAttribute('d', st === 'speaking' ? 'M45 54 A5 6 0 1 0 55 54 A5 6 0 1 0 45 54' : 'M45 55 Q50 60 55 55');
+  };
+  window.triggerHop = function() {
+    botFloat.classList.remove('hopping'); void botFloat.offsetWidth; botFloat.classList.add('hopping');
+    setTimeout(() => botFloat.classList.remove('hopping'), 650);
+  };
+  (function blink(){ setTimeout(() => { root.classList.add('blinking'); setTimeout(() => { root.classList.remove('blinking'); blink(); }, 150); }, 2500 + Math.random()*2500); })();
+  root.addEventListener('click', () => window.triggerHop());
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Audio Capture & Signal Processing
+sounddevice>=0.4.6
+numpy>=1.26.0
+webrtcvad-wheels>=2.0.14
+
+# Offline Wake-Word Detection ("Hey Jarvis" locally with zero cloud calls)
+openwakeword>=0.6.0
+pvporcupine>=3.0.2
+
+# Speech-to-Text (Local Whisper & SpeechRecognition fallback)
+faster-whisper>=1.0.3
+SpeechRecognition>=3.10.4
+
+# LLM Reasoning (Gemini & OpenAI)
+google-genai>=1.0.0
+openai>=1.50.0
+
+# Natural Text-to-Speech
+pyttsx3>=2.91
+edge-tts>=6.1.12
+
+# Environment & Configuration
+python-dotenv>=1.0.1

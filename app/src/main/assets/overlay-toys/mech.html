@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Mech Avatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent !important; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .avatar-container { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; cursor: pointer; filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.35)); }
+  .bot-float { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; animation: bob 2.8s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-3px);} }
+  .scanner { animation: scan 1.4s ease-in-out infinite alternate; }
+  @keyframes scan { from{transform:translateX(-11px);} to{transform:translateX(11px);} }
+  .hopping { animation: hop 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important; }
+  @keyframes hop { 0%{transform:scale(1,1) translateY(0);} 20%{transform:scale(1.16,0.84) translateY(4px);} 50%{transform:scale(0.88,1.15) translateY(-13px);} 100%{transform:scale(1,1) translateY(0);} }
+  svg { width: 72px; height: 72px; overflow: visible; }
+  .state-listening .scanner { fill: #38BDF8; }
+  .state-speaking .scanner { fill: #34D399; }
+  .state-thinking .scanner { fill: #FBBF24; }
+  .state-failed .scanner { fill: #EF4444; }
+</style>
+</head>
+<body>
+<div class="avatar-container" id="avatarRoot">
+  <div class="bot-float" id="botFloat">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <line x1="25" y1="30" x2="18" y2="12" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="75" y1="30" x2="82" y2="12" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="18" cy="11" r="4" fill="#38BDF8"/>
+      <circle cx="82" cy="11" r="4" fill="#38BDF8"/>
+      <rect x="20" y="24" width="60" height="56" rx="14" fill="#334155" stroke="#94A3B8" stroke-width="2.2"/>
+      <rect x="27" y="40" width="46" height="22" rx="8" fill="#0F172A" stroke="#475569" stroke-width="1.2"/>
+      <rect class="scanner" x="45" y="46" width="10" height="10" rx="3" fill="#00E5FF"/>
+    </svg>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('avatarRoot');
+  const botFloat = document.getElementById('botFloat');
+  window.__avatarReady = true;
+  window.setAvatarState = function(s) {
+    root.className = 'avatar-container state-' + ((s || 'idle').toLowerCase());
+  };
+  window.triggerHop = function() {
+    botFloat.classList.remove('hopping'); void botFloat.offsetWidth; botFloat.classList.add('hopping');
+    setTimeout(() => botFloat.classList.remove('hopping'), 650);
+  };
+  root.addEventListener('click', () => window.triggerHop());
+</script>
+</body>
+</html>
